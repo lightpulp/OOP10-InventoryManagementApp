@@ -1,72 +1,49 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace InventoryManagementApp
 {
     public class Product
     {
-        private string name;
-        private string category;
-        private int quantity;
-        private decimal price;
+        // Properties
+        public string Name { get; set; }
+        public string Category { get; set; }
+        public int Quantity { get; set; }
+        public decimal Price { get; set; }
+        public string Supplier { get; set; }
+        public DateTime DateAdded { get; set; }
+        public string ImagePath { get; set; }
 
-        public Product(string name, string category, int quantity, decimal price)
+        // Default constructor - required for database operations
+        public Product()
+        {
+            // Initialize with default values
+            Name = "";
+            Category = "";
+            Supplier = "";
+            ImagePath = "";
+            DateAdded = DateTime.Now;
+        }
+
+        // Parameterized constructor for convenience
+        public Product(string name, string category, int quantity, decimal price,
+                      string supplier, DateTime dateAdded, string imagePath)
         {
             Name = name;
             Category = category;
             Quantity = quantity;
             Price = price;
+            Supplier = supplier;
+            DateAdded = dateAdded;
+            ImagePath = imagePath;
         }
 
-        public string Name
+        // Validation methods (optional)
+        public bool IsValid()
         {
-            get { return name; }
-            set
-            {
-                if (!string.IsNullOrEmpty(value))
-                    name = value;
-                else
-                    throw new ArgumentException("Name cannot be empty");
-            }
-        }
-
-        public string Category
-        {
-            get { return category; }
-            set
-            {
-                if (!string.IsNullOrEmpty(value))
-                    category = value;
-                else
-                    throw new ArgumentException("Category cannot be empty");
-            }
-        }
-
-        public int Quantity
-        {
-            get { return quantity; }
-            set
-            {
-                if (value >= 0)
-                    quantity = value;
-                else
-                    throw new ArgumentException("Quantity cannot be negative");
-            }
-        }
-
-        public decimal Price
-        {
-            get { return price; }
-            set
-            {
-                if (value >= 0)
-                    price = value;
-                else
-                    throw new ArgumentException("Price cannot be negative");
-            }
+            return !string.IsNullOrWhiteSpace(Name) &&
+                   !string.IsNullOrWhiteSpace(Category) &&
+                   Quantity >= 0 &&
+                   Price >= 0;
         }
     }
 }

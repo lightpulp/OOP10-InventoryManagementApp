@@ -7,87 +7,39 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Configuration;
+using System.Data.SqlClient;
 
 namespace InventoryManagementApp
 {
     public partial class Form1 : Form
     {
-
         private List<Product> products = new List<Product>();
+        private string connectionString = ConfigurationManager.ConnectionStrings["InventoryDB"].ConnectionString;
 
         public Form1()
         {
             InitializeComponent();
-
 
             // Setup ListView columns
             listItems.View = View.Details;
             listItems.FullRowSelect = true;
             listItems.GridLines = true;
 
-            listItems.Columns.Add("", 50);
+            listItems.Columns.Add("ID", 50);
             listItems.Columns.Add("Name", 155);
             listItems.Columns.Add("Category", 175);
             listItems.Columns.Add("Quantity", 75);
             listItems.Columns.Add("Price", 115);
-
-
-
-
-            //// AUTO POPULATE ////
-            products.Add(new Product("Chair", "Furnishings", 30, 500m));
-            products.Add(new Product("Table", "Furnishings", 15, 1200m));
-            products.Add(new Product("Desktop Computer", "IT Equipment", 10, 25000m));
-            products.Add(new Product("Printer", "IT Equipment", 5, 8000m));
-            products.Add(new Product("Stethoscope", "Medical Equipment", 8, 1500m));
-            products.Add(new Product("First Aid Kit", "Medical Equipment", 12, 700m));
-            products.Add(new Product("Microscope", "Laboratory Equipment", 6, 9000m));
-            products.Add(new Product("Test Tubes", "Laboratory Equipment", 100, 15m));
-            products.Add(new Product("Basketball", "Sports Equipment", 20, 600m));
-            products.Add(new Product("Gym Mat", "Sports Equipment", 10, 2000m));
-            products.Add(new Product("Electric Fan", "Electrical Appliances", 25, 1800m));
-            products.Add(new Product("Air Conditioner", "Electrical Appliances", 4, 35000m));
-
-            products.Add(new Product("Bookshelf", "Furnishings", 12, 3000m));
-            products.Add(new Product("Laptop", "IT Equipment", 8, 42000m));
-            products.Add(new Product("Blood Pressure Monitor", "Medical Equipment", 10, 2200m));
-            products.Add(new Product("Beakers Set", "Laboratory Equipment", 40, 600m));
-            products.Add(new Product("Volleyball", "Sports Equipment", 18, 550m));
-            products.Add(new Product("Refrigerator", "Electrical Appliances", 5, 28000m));
-            products.Add(new Product("Cabinet", "Furnishings", 7, 4500m));
-            products.Add(new Product("Router", "IT Equipment", 14, 3500m));
-            products.Add(new Product("Thermometer", "Medical Equipment", 30, 350m));
-            products.Add(new Product("Centrifuge", "Laboratory Equipment", 2, 28000m));
-            products.Add(new Product("Tennis Racket", "Sports Equipment", 12, 2200m));
-            products.Add(new Product("Rice Cooker", "Electrical Appliances", 20, 1200m));
-            products.Add(new Product("Office Sofa", "Furnishings", 3, 12000m));
-            products.Add(new Product("Projector", "IT Equipment", 6, 15000m));
-            products.Add(new Product("Surgical Gloves Box", "Medical Equipment", 50, 500m));
-            products.Add(new Product("Bunsen Burner", "Laboratory Equipment", 15, 1200m));
-            products.Add(new Product("Soccer Ball", "Sports Equipment", 15, 700m));
-            products.Add(new Product("Electric Kettle", "Electrical Appliances", 18, 900m));
-            products.Add(new Product("Whiteboard", "Furnishings", 9, 2500m));
-            products.Add(new Product("External Hard Drive", "IT Equipment", 20, 4000m));
-            products.Add(new Product("Defibrillator", "Medical Equipment", 2, 75000m));
-            products.Add(new Product("Safety Goggles", "Laboratory Equipment", 25, 300m));
-            products.Add(new Product("Badminton Set", "Sports Equipment", 10, 1500m));
-            products.Add(new Product("Washing Machine", "Electrical Appliances", 3, 22000m));
-
-
-
-
+            listItems.Columns.Add("Supplier", 115);
+            listItems.Columns.Add("Date Added", 115);
+            listItems.Columns.Add("Image Path", 115);
 
             UpdateListView();
-
 
             // FOR DOUBLE CLICKS ON LIST VIEW
             listItems.DoubleClick += listItems_DoubleClick;
         }
-
-
-
-
-
 
         ///////////////////// BUTTONS /////////////////////////
 
@@ -98,15 +50,31 @@ namespace InventoryManagementApp
             {
                 if (addForm.ShowDialog() == DialogResult.OK)
                 {
-                    Product p = new Product(addForm.ProductName, addForm.Category, addForm.Quantity, addForm.Price);
-                    products.Add(p);
+                    using (SqlConnection conn = new SqlConnection(connectionString))
+                    {
+                        string query = @"INSERT INTO Products 
+                                 (Name, Category, Quantity, Price, Supplier, DateAdded, ImagePath)
+                                 VALUES (@Name, @Category, @Quantity, @Price, @Supplier, @DateAdded, @ImagePath)";
+                        SqlCommand cmd = new SqlCommand(query, conn);
+                        cmd.Parameters.AddWithValue("@Name", addForm.ProductName);
+                        cmd.Parameters.AddWithValue("@Category", addForm.Category);
+                        cmd.Parameters.AddWithValue("@Quantity", addForm.Quantity);
+                        cmd.Parameters.AddWithValue("@Price", addForm.Price);
+                        cmd.Parameters.AddWithValue("@Supplier", addForm.Supplier);
+                        cmd.Parameters.AddWithValue("@DateAdded", addForm.DateAdded);
+                        cmd.Parameters.AddWithValue("@ImagePath", addForm.ImagePath ?? "");
+
+                        conn.Open();
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    MessageBox.Show("Product added successfully!");
                     UpdateListView();
                 }
             }
         }
 
         /// EDIT ITEM
-
         private void btnEdit_Click(object sender, EventArgs e)
         {
             if (listItems.SelectedItems.Count == 0)
@@ -121,58 +89,124 @@ namespace InventoryManagementApp
                 return;
             }
 
-            Product selectedProduct = (Product)listItems.SelectedItems[0].Tag;
+            ListViewItem selectedItem = listItems.SelectedItems[0];
+            int productId = int.Parse(selectedItem.Text); // Get ProductID from first column
 
-            using (var editForm = new AddItemForm(
-                selectedProduct.Name,
-                selectedProduct.Category,
-                selectedProduct.Quantity,
-                selectedProduct.Price))
+            // Get product details from database
+            Product productToEdit = GetProductById(productId);
+
+            if (productToEdit != null)
             {
-                if (editForm.ShowDialog() == DialogResult.OK)
+                using (var editForm = new AddItemForm(productToEdit))
                 {
-                    selectedProduct.Name = editForm.ProductName;
-                    selectedProduct.Category = editForm.Category;
-                    selectedProduct.Quantity = editForm.Quantity;
-                    selectedProduct.Price = editForm.Price;
+                    if (editForm.ShowDialog() == DialogResult.OK)
+                    {
+                        // Update product in database
+                        using (SqlConnection conn = new SqlConnection(connectionString))
+                        {
+                            string query = @"UPDATE Products 
+                                     SET Name = @Name, Category = @Category, Quantity = @Quantity, 
+                                         Price = @Price, Supplier = @Supplier, ImagePath = @ImagePath
+                                     WHERE ProductID = @ProductID";
 
-                    UpdateListView();
+                            SqlCommand cmd = new SqlCommand(query, conn);
+                            cmd.Parameters.AddWithValue("@ProductID", productId);
+                            cmd.Parameters.AddWithValue("@Name", editForm.ProductName);
+                            cmd.Parameters.AddWithValue("@Category", editForm.Category);
+                            cmd.Parameters.AddWithValue("@Quantity", editForm.Quantity);
+                            cmd.Parameters.AddWithValue("@Price", editForm.Price);
+                            cmd.Parameters.AddWithValue("@Supplier", editForm.Supplier);
+                            cmd.Parameters.AddWithValue("@ImagePath", editForm.ImagePath ?? "");
+
+                            conn.Open();
+                            int rowsAffected = cmd.ExecuteNonQuery();
+
+                            if (rowsAffected > 0)
+                            {
+                                MessageBox.Show("Product updated successfully!");
+                                UpdateListView();
+                            }
+                        }
+                    }
                 }
             }
         }
 
+        private Product GetProductById(int productId)
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = "SELECT * FROM Products WHERE ProductID = @ProductID";
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@ProductID", productId);
 
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
 
-        /// SEARCH
+                if (reader.Read())
+                {
+                    return new Product
+                    {
+                        Name = reader["Name"].ToString(),
+                        Category = reader["Category"].ToString(),
+                        Quantity = Convert.ToInt32(reader["Quantity"]),
+                        Price = Convert.ToDecimal(reader["Price"]),
+                        Supplier = reader["Supplier"].ToString(),
+                        DateAdded = Convert.ToDateTime(reader["DateAdded"]),
+                        ImagePath = reader["ImagePath"].ToString()
+                    };
+                }
+            }
+            return null;
+        }
+
+        /// SEARCH - Fixed to work with database
         private void btnSearch_Click(object sender, EventArgs e)
         {
-            string searchText = txtSearch.Text.Trim().ToLower();
-            var filteredProducts = products
-                .Where(p =>
-                    p.Name.ToLower().Contains(searchText) ||
-                    p.Category.ToLower().Contains(searchText))
-                .ToList();
+            string searchText = txtSearch.Text.Trim();
 
-            listItems.Items.Clear();
-            int id = 1;
-            foreach (var product in filteredProducts)
+            if (string.IsNullOrEmpty(searchText))
             {
-                var item = new ListViewItem(id.ToString());
-                item.SubItems.Add(product.Name);
-                item.SubItems.Add(product.Category);
-                item.SubItems.Add(product.Quantity.ToString());
-                item.SubItems.Add(product.Price.ToString("F2"));
+                UpdateListView(); // Show all if search is empty
+                return;
+            }
 
-                item.Tag = product;
+            SearchProducts(searchText);
+        }
 
+        private void SearchProducts(string searchText)
+        {
+            listItems.Items.Clear();
 
-                listItems.Items.Add(item);
-                id++;
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                string query = @"SELECT ProductID, Name, Category, Quantity, Price, Supplier, DateAdded, ImagePath 
+                         FROM Products 
+                         WHERE Name LIKE @SearchText OR Category LIKE @SearchText OR Supplier LIKE @SearchText";
+
+                SqlCommand cmd = new SqlCommand(query, conn);
+                cmd.Parameters.AddWithValue("@SearchText", $"%{searchText}%");
+
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    var item = new ListViewItem(reader["ProductID"].ToString());
+                    item.SubItems.Add(reader["Name"].ToString());
+                    item.SubItems.Add(reader["Category"].ToString());
+                    item.SubItems.Add(reader["Quantity"].ToString());
+                    item.SubItems.Add(Convert.ToDecimal(reader["Price"]).ToString("F2"));
+                    item.SubItems.Add(reader["Supplier"].ToString());
+                    item.SubItems.Add(Convert.ToDateTime(reader["DateAdded"]).ToString("yyyy-MM-dd"));
+                    item.SubItems.Add(reader["ImagePath"].ToString());
+
+                    listItems.Items.Add(item);
+                }
             }
         }
 
-        /// DELETE
-
+        /// DELETE - Fixed to work with database
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (listItems.SelectedItems.Count == 0)
@@ -189,38 +223,53 @@ namespace InventoryManagementApp
 
             if (result == DialogResult.Yes)
             {
-                foreach (ListViewItem lvItem in listItems.SelectedItems)
+                using (SqlConnection conn = new SqlConnection(connectionString))
                 {
-                    Product prod = (Product)lvItem.Tag;
-                    products.Remove(prod); // ✅ removes the correct one
+                    conn.Open();
+
+                    foreach (ListViewItem lvItem in listItems.SelectedItems)
+                    {
+                        int productId = int.Parse(lvItem.Text); // Get ProductID from first column
+
+                        string query = "DELETE FROM Products WHERE ProductID = @ProductID";
+                        SqlCommand cmd = new SqlCommand(query, conn);
+                        cmd.Parameters.AddWithValue("@ProductID", productId);
+                        cmd.ExecuteNonQuery();
+                    }
                 }
 
+                MessageBox.Show("Products deleted successfully!");
                 UpdateListView();
             }
-
         }
-
-
 
         ///////////////////// LIST VIEW /////////////////////////
 
         private void UpdateListView()
         {
             listItems.Items.Clear();
-            int id = 1;
-            foreach (var product in products)
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
             {
-                var item = new ListViewItem(id.ToString());
-                item.SubItems.Add(product.Name);
-                item.SubItems.Add(product.Category);
-                item.SubItems.Add(product.Quantity.ToString());
-                item.SubItems.Add(product.Price.ToString("F2"));
+                string query = "SELECT ProductID, Name, Category, Quantity, Price, Supplier, DateAdded, ImagePath FROM Products ORDER BY ProductID";
 
-                item.Tag = product;
+                SqlCommand cmd = new SqlCommand(query, conn);
+                conn.Open();
+                SqlDataReader reader = cmd.ExecuteReader();
 
+                while (reader.Read())
+                {
+                    var item = new ListViewItem(reader["ProductID"].ToString());
+                    item.SubItems.Add(reader["Name"].ToString());
+                    item.SubItems.Add(reader["Category"].ToString());
+                    item.SubItems.Add(reader["Quantity"].ToString());
+                    item.SubItems.Add(Convert.ToDecimal(reader["Price"]).ToString("F2"));
+                    item.SubItems.Add(reader["Supplier"].ToString());
+                    item.SubItems.Add(Convert.ToDateTime(reader["DateAdded"]).ToString("yyyy-MM-dd"));
+                    item.SubItems.Add(reader["ImagePath"].ToString());
 
-                listItems.Items.Add(item);
-                id++;
+                    listItems.Items.Add(item);
+                }
             }
         }
 
@@ -229,39 +278,24 @@ namespace InventoryManagementApp
             btnEdit_Click(sender, e);
         }
 
-        private void listItems_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-
-
-
-        /// CANT REMOVE, HAS REFERENCES
-
-
+        // Real-time search as user types
         private void txtSearch_TextChanged(object sender, EventArgs e)
         {
-            string query = txtSearch.Text.Trim().ToLower();
+            string searchText = txtSearch.Text.Trim();
 
-            if (string.IsNullOrEmpty(query))
+            if (string.IsNullOrEmpty(searchText))
             {
-                // Reload all products when search box is cleared
-                UpdateListView();
+                UpdateListView(); // Reload all products when search box is cleared
                 return;
             }
+
+            // Optional: Add a small delay for real-time search to avoid too many DB queries
+            SearchProducts(searchText);
         }
 
-        private void label1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
-        }
-
-        /// 
+        // Other existing methods...
+        private void listItems_SelectedIndexChanged(object sender, EventArgs e) { }
+        private void label1_Click(object sender, EventArgs e) { }
+        private void Form1_Load(object sender, EventArgs e) { }
     }
 }
