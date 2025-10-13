@@ -12,12 +12,12 @@ using System.Data.SqlClient;
 
 namespace InventoryManagementApp
 {
-    public partial class Form1 : Form
+    public partial class FormInventory : Form
     {
         private List<Product> products = new List<Product>();
         private string connectionString = ConfigurationManager.ConnectionStrings["InventoryDB"].ConnectionString;
 
-        public Form1()
+        public FormInventory()
         {
             InitializeComponent();
 
@@ -297,5 +297,26 @@ namespace InventoryManagementApp
         private void listItems_SelectedIndexChanged(object sender, EventArgs e) { }
         private void label1_Click(object sender, EventArgs e) { }
         private void Form1_Load(object sender, EventArgs e) { }
+
+        private void iNVENTORYToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormInventory formInventory= new FormInventory();
+            formInventory.Show();
+            this.Hide(); // Hide the current Login form
+        }
+
+        private void dASHBOARDToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormDashboard formDashboard = new FormDashboard();
+            formDashboard.Show();
+            this.Hide(); // Hide the current Login form
+        }
+
+        private void logoutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormLogin formlogin = new FormLogin();
+            formlogin.Show();
+            this.Hide(); // Hide the current Login form
+        }
     }
 }
