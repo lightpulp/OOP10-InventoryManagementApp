@@ -46,7 +46,7 @@ namespace InventoryManagementApp
         /// ADD ITEM
         private void btnAdd_Click(object sender, EventArgs e)
         {
-            using (var addForm = new AddItemForm())
+            using (var addForm = new FormAddItem())
             {
                 if (addForm.ShowDialog() == DialogResult.OK)
                 {
@@ -97,7 +97,7 @@ namespace InventoryManagementApp
 
             if (productToEdit != null)
             {
-                using (var editForm = new AddItemForm(productToEdit))
+                using (var editForm = new FormAddItem(productToEdit))
                 {
                     if (editForm.ShowDialog() == DialogResult.OK)
                     {
