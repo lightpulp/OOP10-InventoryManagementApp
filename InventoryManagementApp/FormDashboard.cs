@@ -187,10 +187,14 @@ namespace InventoryManagementApp
             using (SqlConnection conn = new SqlConnection(connectionString))
             {
                 string query = @"
-                    SELECT TOP 3 StaffID, SUM(Total) as TotalSales 
-                    FROM Orders 
-                    GROUP BY StaffID 
-                    ORDER BY TotalSales DESC";
+            SELECT TOP 3 
+                s.Name, 
+                s.Position,
+                SUM(o.Total) as TotalSales 
+            FROM Orders o
+            INNER JOIN Staff s ON o.StaffID = s.ID
+            GROUP BY s.Name, s.Position
+            ORDER BY TotalSales DESC";
 
                 SqlCommand cmd = new SqlCommand(query, conn);
                 conn.Open();
@@ -199,7 +203,11 @@ namespace InventoryManagementApp
                 int index = 0;
                 while (reader.Read() && index < 3)
                 {
-                    staffLabels[index].Text = $"Staff #{reader["StaffID"]}: ${Convert.ToDecimal(reader["TotalSales"]):F2}";
+                    string staffName = reader["Name"].ToString();
+                    string position = reader["Position"].ToString();
+                    decimal totalSales = Convert.ToDecimal(reader["TotalSales"]);
+
+                    staffLabels[index].Text = $"{staffName} ({position}): ₱{totalSales:F2}";
                     index++;
                 }
 

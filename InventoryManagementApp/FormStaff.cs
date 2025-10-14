@@ -33,12 +33,12 @@ namespace InventoryManagementApp
             listStaff.SmallImageList = staffImages;
 
             // Add columns
-            listStaff.Columns.Add("Image", 70);
-            listStaff.Columns.Add("ID", 50);
-            listStaff.Columns.Add("Username", 100);
-            listStaff.Columns.Add("Name", 150);
-            listStaff.Columns.Add("Position", 120);
-            listStaff.Columns.Add("Salary", 100);
+            listStaff.Columns.Add("Image", 80);
+            listStaff.Columns.Add("ID", 70);
+            listStaff.Columns.Add("Username", 150);
+            listStaff.Columns.Add("Name", 200);
+            listStaff.Columns.Add("Position", 150);
+            listStaff.Columns.Add("Salary", 150);
 
             // Make rows taller
             listStaff.OwnerDraw = true;

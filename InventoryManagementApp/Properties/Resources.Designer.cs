@@ -63,6 +63,16 @@ namespace InventoryManagementApp.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap _68_coffe {
+            get {
+                object obj = ResourceManager.GetObject("68_coffe", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap add_box_line {
             get {
                 object obj = ResourceManager.GetObject("add-box-line", resourceCulture);
@@ -186,6 +196,16 @@ namespace InventoryManagementApp.Properties {
         internal static System.Drawing.Bitmap eye_line {
             get {
                 object obj = ResourceManager.GetObject("eye-line", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap f7850dad_5ec7_4b42_8acd_5481b99c0429 {
+            get {
+                object obj = ResourceManager.GetObject("f7850dad-5ec7-4b42-8acd-5481b99c0429", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

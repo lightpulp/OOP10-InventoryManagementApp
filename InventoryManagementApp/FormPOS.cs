@@ -26,11 +26,33 @@ namespace InventoryManagementApp
         private string connectionString = ConfigurationManager.ConnectionStrings["InventoryDB"].ConnectionString;
 
         private List<OrderItem> currentOrder = new List<OrderItem>();
+        private int currentStaffID;
 
-        public FormPOS()
+
+        public FormPOS(int staffID)
         {
             InitializeComponent();
+            currentStaffID = staffID;
+
+            // Your existing initialization code
+            LoadProductsByCategory("Coffee");
+            SetupReceiptColumns();
+
+            // Optional: Display staff info
+            DisplayStaffInfo();
         }
+
+        public FormPOS() : this(1) // Default to staff ID 1 if no login
+        {
+        }
+
+        private void DisplayStaffInfo()
+        {
+            // Optional: Show who's logged in
+            this.Text = $"POS - Staff #{currentStaffID}";
+        }
+
+
 
 
         // MENU STRIP FOR CATEGORIES
@@ -191,15 +213,15 @@ namespace InventoryManagementApp
             {
                 conn.Open();
 
-                // 1. Insert into Orders table
+                // 1. Insert into Orders table - Use the actual StaffID
                 string orderQuery = "INSERT INTO Orders (StaffID, Total) VALUES (@StaffID, @Total); SELECT SCOPE_IDENTITY();";
                 SqlCommand orderCmd = new SqlCommand(orderQuery, conn);
-                orderCmd.Parameters.AddWithValue("@StaffID", 1); // Hardcoded for now
+                orderCmd.Parameters.AddWithValue("@StaffID", currentStaffID); // Use the actual staff ID
                 orderCmd.Parameters.AddWithValue("@Total", total);
 
                 int orderId = Convert.ToInt32(orderCmd.ExecuteScalar());
 
-                // 2. Insert into OrderItems table
+                // 2. Insert into OrderItems table and update inventory
                 foreach (OrderItem item in currentOrder)
                 {
                     string itemQuery = "INSERT INTO OrderItems (OrderID, ProductID, Quantity) VALUES (@OrderID, @ProductID, @Quantity)";
@@ -217,8 +239,6 @@ namespace InventoryManagementApp
                 }
             }
         }
-
-
 
 
 
