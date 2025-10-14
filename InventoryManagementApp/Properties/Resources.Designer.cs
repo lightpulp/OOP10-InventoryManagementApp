@@ -63,6 +63,16 @@ namespace InventoryManagementApp.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap add_box_line {
+            get {
+                object obj = ResourceManager.GetObject("add-box-line", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap auf_logo {
             get {
                 object obj = ResourceManager.GetObject("auf-logo", resourceCulture);
@@ -76,6 +86,26 @@ namespace InventoryManagementApp.Properties {
         internal static System.Drawing.Bitmap dashboard_line {
             get {
                 object obj = ResourceManager.GetObject("dashboard-line", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap delete_bin_5_line {
+            get {
+                object obj = ResourceManager.GetObject("delete-bin-5-line", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap edit_line {
+            get {
+                object obj = ResourceManager.GetObject("edit-line", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

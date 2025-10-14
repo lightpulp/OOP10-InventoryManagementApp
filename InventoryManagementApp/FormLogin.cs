@@ -32,8 +32,8 @@ namespace InventoryManagementApp
             else if (username == "admin")
             {
                 // If username is "admin", open Form1
-                FormInventory form1 = new FormInventory();
-                form1.Show();
+                FormDashboard formDashboard = new FormDashboard();
+                formDashboard.Show();
                 this.Hide(); // Hide the current Login form
             }
             else

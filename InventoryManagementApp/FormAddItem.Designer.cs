@@ -140,12 +140,11 @@ namespace InventoryManagementApp
             this.cmbxCategory.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbxCategory.FormattingEnabled = true;
             this.cmbxCategory.Items.AddRange(new object[] {
-            "Furnishings",
-            "IT Equipment",
-            "Medical Equipment",
-            "Laboratory Equipment",
-            "Sports Equipment",
-            "Electrical Appliances"});
+            "Coffee",
+            "Non-Coffee",
+            "Pastries",
+            "Sandwich",
+            "Add-On"});
             this.cmbxCategory.Location = new System.Drawing.Point(114, 67);
             this.cmbxCategory.Name = "cmbxCategory";
             this.cmbxCategory.Size = new System.Drawing.Size(275, 33);
@@ -209,7 +208,7 @@ namespace InventoryManagementApp
             this.btnBrowse.UseVisualStyleBackColor = true;
             this.btnBrowse.Click += new System.EventHandler(this.btnBrowse_Click);
             // 
-            // AddItemForm
+            // FormAddItem
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -230,7 +229,7 @@ namespace InventoryManagementApp
             this.Controls.Add(this.txtPrice);
             this.Controls.Add(this.txtQuantity);
             this.Controls.Add(this.txtName);
-            this.Name = "AddItemForm";
+            this.Name = "FormAddItem";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "AddItemForm";
             ((System.ComponentModel.ISupportInitialize)(this.pbxImage)).EndInit();

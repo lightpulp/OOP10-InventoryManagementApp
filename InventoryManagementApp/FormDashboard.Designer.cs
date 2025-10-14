@@ -53,7 +53,7 @@
             this.logoutToolStripMenuItem});
             this.menu.Location = new System.Drawing.Point(0, 0);
             this.menu.Name = "menu";
-            this.menu.Size = new System.Drawing.Size(155, 441);
+            this.menu.Size = new System.Drawing.Size(155, 461);
             this.menu.TabIndex = 14;
             this.menu.Text = "menuStrip1";
             // 
@@ -117,7 +117,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(814, 441);
+            this.ClientSize = new System.Drawing.Size(984, 461);
             this.Controls.Add(this.menu);
             this.Name = "FormDashboard";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
