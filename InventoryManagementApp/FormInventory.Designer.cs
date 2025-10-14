@@ -35,21 +35,21 @@
             this.btnSearch = new System.Windows.Forms.Button();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.btnDelete = new System.Windows.Forms.Button();
-            this.menu = new System.Windows.Forms.MenuStrip();
-            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.menu = new System.Windows.Forms.MenuStrip();
+            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.dASHBOARDToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.iNVENTORYToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.oRDERSToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sTAFFToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.logoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-            this.menu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.menu.SuspendLayout();
             this.SuspendLayout();
             // 
             // listItems
@@ -80,6 +80,7 @@
             // 
             // btnEdit
             // 
+            this.btnEdit.BackColor = System.Drawing.SystemColors.ButtonFace;
             this.btnEdit.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnEdit.Location = new System.Drawing.Point(807, 385);
             this.btnEdit.Name = "btnEdit";
@@ -88,7 +89,7 @@
             this.btnEdit.TabIndex = 2;
             this.btnEdit.Text = "Edit";
             this.btnEdit.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btnEdit.UseVisualStyleBackColor = true;
+            this.btnEdit.UseVisualStyleBackColor = false;
             this.btnEdit.Click += new System.EventHandler(this.btnEdit_Click);
             // 
             // btnSearch
@@ -113,6 +114,7 @@
             // 
             // btnDelete
             // 
+            this.btnDelete.BackColor = System.Drawing.SystemColors.ButtonFace;
             this.btnDelete.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDelete.Location = new System.Drawing.Point(892, 385);
             this.btnDelete.Name = "btnDelete";
@@ -121,33 +123,8 @@
             this.btnDelete.TabIndex = 9;
             this.btnDelete.Text = "Delete";
             this.btnDelete.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.UseVisualStyleBackColor = false;
             this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
-            // 
-            // menu
-            // 
-            this.menu.AutoSize = false;
-            this.menu.Dock = System.Windows.Forms.DockStyle.Left;
-            this.menu.Font = new System.Drawing.Font("Verdana", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.menu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripMenuItem1,
-            this.dASHBOARDToolStripMenuItem,
-            this.iNVENTORYToolStripMenuItem,
-            this.oRDERSToolStripMenuItem,
-            this.sTAFFToolStripMenuItem,
-            this.logoutToolStripMenuItem});
-            this.menu.Location = new System.Drawing.Point(0, 0);
-            this.menu.Name = "menu";
-            this.menu.Size = new System.Drawing.Size(155, 461);
-            this.menu.TabIndex = 13;
-            this.menu.Text = "menuStrip1";
-            // 
-            // toolStripMenuItem1
-            // 
-            this.toolStripMenuItem1.AutoSize = false;
-            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(148, 90);
-            this.toolStripMenuItem1.Text = "-";
             // 
             // pictureBox3
             // 
@@ -182,37 +159,70 @@
             this.pictureBox1.TabIndex = 14;
             this.pictureBox1.TabStop = false;
             // 
+            // menu
+            // 
+            this.menu.AutoSize = false;
+            this.menu.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.menu.Dock = System.Windows.Forms.DockStyle.Left;
+            this.menu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripMenuItem1,
+            this.dASHBOARDToolStripMenuItem,
+            this.iNVENTORYToolStripMenuItem,
+            this.oRDERSToolStripMenuItem,
+            this.sTAFFToolStripMenuItem,
+            this.logoutToolStripMenuItem});
+            this.menu.Location = new System.Drawing.Point(0, 0);
+            this.menu.Name = "menu";
+            this.menu.Size = new System.Drawing.Size(155, 461);
+            this.menu.TabIndex = 17;
+            this.menu.Text = "menuStrip1";
+            // 
+            // toolStripMenuItem1
+            // 
+            this.toolStripMenuItem1.AutoSize = false;
+            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(148, 90);
+            this.toolStripMenuItem1.Text = "-";
+            // 
             // dASHBOARDToolStripMenuItem
             // 
             this.dASHBOARDToolStripMenuItem.AutoSize = false;
+            this.dASHBOARDToolStripMenuItem.BackColor = System.Drawing.SystemColors.ButtonFace;
             this.dASHBOARDToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("dASHBOARDToolStripMenuItem.Image")));
+            this.dASHBOARDToolStripMenuItem.Margin = new System.Windows.Forms.Padding(10);
             this.dASHBOARDToolStripMenuItem.Name = "dASHBOARDToolStripMenuItem";
-            this.dASHBOARDToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
+            this.dASHBOARDToolStripMenuItem.Size = new System.Drawing.Size(148, 40);
             this.dASHBOARDToolStripMenuItem.Text = "DASHBOARD";
-            this.dASHBOARDToolStripMenuItem.Click += new System.EventHandler(this.dASHBOARDToolStripMenuItem_Click);
+            this.dASHBOARDToolStripMenuItem.Click += new System.EventHandler(this.dASHBOARDToolStripMenuItem_Click_1);
             // 
             // iNVENTORYToolStripMenuItem
             // 
             this.iNVENTORYToolStripMenuItem.AutoSize = false;
+            this.iNVENTORYToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
             this.iNVENTORYToolStripMenuItem.Image = global::InventoryManagementApp.Properties.Resources.file_list_line;
+            this.iNVENTORYToolStripMenuItem.Margin = new System.Windows.Forms.Padding(10);
             this.iNVENTORYToolStripMenuItem.Name = "iNVENTORYToolStripMenuItem";
             this.iNVENTORYToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
             this.iNVENTORYToolStripMenuItem.Text = "INVENTORY";
-            this.iNVENTORYToolStripMenuItem.Click += new System.EventHandler(this.iNVENTORYToolStripMenuItem_Click);
+            this.iNVENTORYToolStripMenuItem.Click += new System.EventHandler(this.iNVENTORYToolStripMenuItem_Click_1);
             // 
             // oRDERSToolStripMenuItem
             // 
             this.oRDERSToolStripMenuItem.AutoSize = false;
+            this.oRDERSToolStripMenuItem.BackColor = System.Drawing.SystemColors.ButtonFace;
             this.oRDERSToolStripMenuItem.Image = global::InventoryManagementApp.Properties.Resources.shopping_bag_line;
+            this.oRDERSToolStripMenuItem.Margin = new System.Windows.Forms.Padding(10);
             this.oRDERSToolStripMenuItem.Name = "oRDERSToolStripMenuItem";
             this.oRDERSToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
             this.oRDERSToolStripMenuItem.Text = "ORDERS";
-            this.oRDERSToolStripMenuItem.Click += new System.EventHandler(this.oRDERSToolStripMenuItem_Click);
+            this.oRDERSToolStripMenuItem.Click += new System.EventHandler(this.oRDERSToolStripMenuItem_Click_1);
             // 
             // sTAFFToolStripMenuItem
             // 
             this.sTAFFToolStripMenuItem.AutoSize = false;
+            this.sTAFFToolStripMenuItem.BackColor = System.Drawing.SystemColors.ButtonFace;
             this.sTAFFToolStripMenuItem.Image = global::InventoryManagementApp.Properties.Resources.user_2_line;
+            this.sTAFFToolStripMenuItem.Margin = new System.Windows.Forms.Padding(10);
             this.sTAFFToolStripMenuItem.Name = "sTAFFToolStripMenuItem";
             this.sTAFFToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
             this.sTAFFToolStripMenuItem.Text = "STAFF";
@@ -220,13 +230,15 @@
             // logoutToolStripMenuItem
             // 
             this.logoutToolStripMenuItem.AutoSize = false;
+            this.logoutToolStripMenuItem.BackColor = System.Drawing.SystemColors.ButtonFace;
             this.logoutToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripSeparator1});
             this.logoutToolStripMenuItem.Image = global::InventoryManagementApp.Properties.Resources.logout_circle_line;
+            this.logoutToolStripMenuItem.Margin = new System.Windows.Forms.Padding(10);
             this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
             this.logoutToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
             this.logoutToolStripMenuItem.Text = "Logout";
-            this.logoutToolStripMenuItem.Click += new System.EventHandler(this.logoutToolStripMenuItem_Click);
+            this.logoutToolStripMenuItem.Click += new System.EventHandler(this.logoutToolStripMenuItem_Click_1);
             // 
             // toolStripSeparator1
             // 
@@ -237,8 +249,9 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
             this.ClientSize = new System.Drawing.Size(984, 461);
+            this.Controls.Add(this.menu);
             this.Controls.Add(this.pictureBox3);
             this.Controls.Add(this.pictureBox2);
             this.Controls.Add(this.pictureBox1);
@@ -248,17 +261,15 @@
             this.Controls.Add(this.btnEdit);
             this.Controls.Add(this.btnAdd);
             this.Controls.Add(this.listItems);
-            this.Controls.Add(this.menu);
-            this.MainMenuStrip = this.menu;
             this.Name = "FormInventory";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "IMS";
             this.Load += new System.EventHandler(this.Form1_Load);
-            this.menu.ResumeLayout(false);
-            this.menu.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox2)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
+            this.menu.ResumeLayout(false);
+            this.menu.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -272,17 +283,17 @@
         private System.Windows.Forms.Button btnSearch;
         private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.PictureBox pictureBox2;
+        private System.Windows.Forms.PictureBox pictureBox3;
         private System.Windows.Forms.MenuStrip menu;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem dASHBOARDToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem iNVENTORYToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem oRDERSToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem sTAFFToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem logoutToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
-        private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.PictureBox pictureBox2;
-        private System.Windows.Forms.PictureBox pictureBox3;
     }
 }
 

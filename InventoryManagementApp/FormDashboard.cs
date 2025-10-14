@@ -1,25 +1,23 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.ComponentModel;
+using System.Configuration;
 using System.Data;
+using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Linq;
 using System.Linq;
 using System.Text;
+using System.Text;
+using System.Threading.Tasks;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Configuration;
-
-
-using System.Data.SqlClient;
+using System.Windows.Forms;
 namespace InventoryManagementApp
 {
     public partial class FormDashboard : Form
@@ -34,6 +32,24 @@ namespace InventoryManagementApp
         }
         private void FormDashboard_Load(object sender, EventArgs e)
         {
+            panel1.MakeRounded(20);
+            panel2.MakeRounded(20);
+            panel3.MakeRounded(20);
+            panel4.MakeRounded(20);
+            panel5.MakeRounded(20);
+            panel6.MakeRounded(20);
+            panel7.MakeRounded(20);
+            panel8.MakeRounded(20); 
+            panel9.MakeRounded(20);
+            panel10.MakeRounded(20);
+            panel11.MakeRounded(20);
+            panel12.MakeRounded(20);
+
+            btnSeeAll.MakeRounded(10);
+
+            chartStockDistribution.MakeRounded(20);
+            chartTopSelling.MakeRounded(20);
+            chartMonthSale.MakeRounded(20);
             LoadDashboardData();
         }
         private void LoadDashboardData()
@@ -292,5 +308,21 @@ namespace InventoryManagementApp
 
 
 
+    }
+
+
+    public static class ControlExtensions
+    {
+        public static void MakeRounded(this Control control, int cornerRadius)
+        {
+            GraphicsPath path = new GraphicsPath();
+            path.AddArc(0, 0, cornerRadius, cornerRadius, 180, 90);
+            path.AddArc(control.Width - cornerRadius, 0, cornerRadius, cornerRadius, 270, 90);
+            path.AddArc(control.Width - cornerRadius, control.Height - cornerRadius, cornerRadius, cornerRadius, 0, 90);
+            path.AddArc(0, control.Height - cornerRadius, cornerRadius, cornerRadius, 90, 90);
+            path.CloseAllFigures();
+
+            control.Region = new Region(path);
+        }
     }
 }

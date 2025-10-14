@@ -32,6 +32,10 @@ namespace InventoryManagementApp
 
             listOrders.DoubleClick += listOrders_DoubleClick;
 
+
+            listOrders.MakeRounded(20);
+            txtSearch.MakeRounded(20);
+
             UpdateOrdersListView();
 
 
@@ -228,31 +232,31 @@ namespace InventoryManagementApp
 
         /// MENU NAVIGATION
 
-        private void dASHBOARDToolStripMenuItem_Click_1(object sender, EventArgs e)
+        private void dASHBOARDToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormDashboard formDashboard = new FormDashboard();
             formDashboard.Show();
             this.Hide();
         }
 
-        private void iNVENTORYToolStripMenuItem_Click_1(object sender, EventArgs e)
+        private void iNVENTORYToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormInventory formInventory = new FormInventory();
             formInventory.Show();
             this.Hide();
         }
 
-        private void logoutToolStripMenuItem_Click_1(object sender, EventArgs e)
-        {
-            FormLogin formLogin = new FormLogin();
-            formLogin.Show();
-            this.Hide();
-        }
-
-        private void oRDERSToolStripMenuItem_Click_1(object sender, EventArgs e)
+        private void oRDERSToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormOrders formOrders = new FormOrders();
             formOrders.Show();
+            this.Hide();
+        }
+
+        private void logoutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormLogin formLogin = new FormLogin();
+            formLogin.Show();
             this.Hide();
         }
     }

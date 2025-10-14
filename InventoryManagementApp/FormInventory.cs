@@ -35,6 +35,9 @@ namespace InventoryManagementApp
             listItems.Columns.Add("Date Added", 115);
             listItems.Columns.Add("Image Path", 115);
 
+            listItems.MakeRounded(20);
+            txtSearch.MakeRounded(20);
+
             UpdateListView();
 
             // FOR DOUBLE CLICKS ON LIST VIEW
@@ -298,34 +301,33 @@ namespace InventoryManagementApp
         private void label1_Click(object sender, EventArgs e) { }
         private void Form1_Load(object sender, EventArgs e) { }
 
-        private void iNVENTORYToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            FormInventory formInventory= new FormInventory();
-            formInventory.Show();
-            this.Hide(); 
-        }
 
-        private void dASHBOARDToolStripMenuItem_Click(object sender, EventArgs e)
+        private void dASHBOARDToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
             FormDashboard formDashboard = new FormDashboard();
             formDashboard.Show();
-            this.Hide(); 
+            this.Hide();
         }
 
-        private void oRDERSToolStripMenuItem_Click(object sender, EventArgs e)
+        private void iNVENTORYToolStripMenuItem_Click_1(object sender, EventArgs e)
+        {
+            FormInventory formInventory = new FormInventory();
+            formInventory.Show();
+            this.Hide();
+        }
+
+        private void oRDERSToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
             FormOrders formOrders = new FormOrders();
             formOrders.Show();
             this.Hide();
         }
 
-        private void logoutToolStripMenuItem_Click(object sender, EventArgs e)
+        private void logoutToolStripMenuItem_Click_1(object sender, EventArgs e)
         {
             FormLogin formlogin = new FormLogin();
             formlogin.Show();
-            this.Hide(); 
+            this.Hide();
         }
-
-
     }
 }

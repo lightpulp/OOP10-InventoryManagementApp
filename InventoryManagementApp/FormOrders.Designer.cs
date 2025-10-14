@@ -29,6 +29,11 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormOrders));
+            this.listOrders = new System.Windows.Forms.ListView();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.pictureBox3 = new System.Windows.Forms.PictureBox();
+            this.txtSearch = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
             this.menu = new System.Windows.Forms.MenuStrip();
             this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.dASHBOARDToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -37,91 +42,9 @@
             this.sTAFFToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.logoutToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-            this.listOrders = new System.Windows.Forms.ListView();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.pictureBox3 = new System.Windows.Forms.PictureBox();
-            this.txtSearch = new System.Windows.Forms.TextBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.menu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).BeginInit();
+            this.menu.SuspendLayout();
             this.SuspendLayout();
-            // 
-            // menu
-            // 
-            this.menu.AutoSize = false;
-            this.menu.BackColor = System.Drawing.SystemColors.ActiveBorder;
-            this.menu.Dock = System.Windows.Forms.DockStyle.Left;
-            this.menu.Font = new System.Drawing.Font("Verdana", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.menu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripMenuItem1,
-            this.dASHBOARDToolStripMenuItem,
-            this.iNVENTORYToolStripMenuItem,
-            this.oRDERSToolStripMenuItem,
-            this.sTAFFToolStripMenuItem,
-            this.logoutToolStripMenuItem});
-            this.menu.Location = new System.Drawing.Point(0, 0);
-            this.menu.Name = "menu";
-            this.menu.Size = new System.Drawing.Size(155, 461);
-            this.menu.TabIndex = 14;
-            this.menu.Text = "menuStrip1";
-            // 
-            // toolStripMenuItem1
-            // 
-            this.toolStripMenuItem1.AutoSize = false;
-            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(148, 90);
-            this.toolStripMenuItem1.Text = "-";
-            // 
-            // dASHBOARDToolStripMenuItem
-            // 
-            this.dASHBOARDToolStripMenuItem.AutoSize = false;
-            this.dASHBOARDToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("dASHBOARDToolStripMenuItem.Image")));
-            this.dASHBOARDToolStripMenuItem.Name = "dASHBOARDToolStripMenuItem";
-            this.dASHBOARDToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
-            this.dASHBOARDToolStripMenuItem.Text = "DASHBOARD";
-            this.dASHBOARDToolStripMenuItem.Click += new System.EventHandler(this.dASHBOARDToolStripMenuItem_Click_1);
-            // 
-            // iNVENTORYToolStripMenuItem
-            // 
-            this.iNVENTORYToolStripMenuItem.AutoSize = false;
-            this.iNVENTORYToolStripMenuItem.Image = global::InventoryManagementApp.Properties.Resources.file_list_line;
-            this.iNVENTORYToolStripMenuItem.Name = "iNVENTORYToolStripMenuItem";
-            this.iNVENTORYToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
-            this.iNVENTORYToolStripMenuItem.Text = "INVENTORY";
-            this.iNVENTORYToolStripMenuItem.Click += new System.EventHandler(this.iNVENTORYToolStripMenuItem_Click_1);
-            // 
-            // oRDERSToolStripMenuItem
-            // 
-            this.oRDERSToolStripMenuItem.AutoSize = false;
-            this.oRDERSToolStripMenuItem.Image = global::InventoryManagementApp.Properties.Resources.shopping_bag_line;
-            this.oRDERSToolStripMenuItem.Name = "oRDERSToolStripMenuItem";
-            this.oRDERSToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
-            this.oRDERSToolStripMenuItem.Text = "ORDERS";
-            this.oRDERSToolStripMenuItem.Click += new System.EventHandler(this.oRDERSToolStripMenuItem_Click_1);
-            // 
-            // sTAFFToolStripMenuItem
-            // 
-            this.sTAFFToolStripMenuItem.AutoSize = false;
-            this.sTAFFToolStripMenuItem.Image = global::InventoryManagementApp.Properties.Resources.user_2_line;
-            this.sTAFFToolStripMenuItem.Name = "sTAFFToolStripMenuItem";
-            this.sTAFFToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
-            this.sTAFFToolStripMenuItem.Text = "STAFF";
-            // 
-            // logoutToolStripMenuItem
-            // 
-            this.logoutToolStripMenuItem.AutoSize = false;
-            this.logoutToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.toolStripSeparator1});
-            this.logoutToolStripMenuItem.Image = global::InventoryManagementApp.Properties.Resources.logout_circle_line;
-            this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
-            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(148, 30);
-            this.logoutToolStripMenuItem.Text = "Logout";
-            this.logoutToolStripMenuItem.Click += new System.EventHandler(this.logoutToolStripMenuItem_Click_1);
-            // 
-            // toolStripSeparator1
-            // 
-            this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(57, 6);
             // 
             // listOrders
             // 
@@ -176,30 +99,121 @@
             this.label1.TabIndex = 19;
             this.label1.Text = "Search :";
             // 
+            // menu
+            // 
+            this.menu.AutoSize = false;
+            this.menu.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.menu.Dock = System.Windows.Forms.DockStyle.Left;
+            this.menu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripMenuItem1,
+            this.dASHBOARDToolStripMenuItem,
+            this.iNVENTORYToolStripMenuItem,
+            this.oRDERSToolStripMenuItem,
+            this.sTAFFToolStripMenuItem,
+            this.logoutToolStripMenuItem});
+            this.menu.Location = new System.Drawing.Point(0, 0);
+            this.menu.Name = "menu";
+            this.menu.Size = new System.Drawing.Size(155, 461);
+            this.menu.TabIndex = 20;
+            this.menu.Text = "menuStrip1";
+            // 
+            // toolStripMenuItem1
+            // 
+            this.toolStripMenuItem1.AutoSize = false;
+            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(148, 90);
+            this.toolStripMenuItem1.Text = "-";
+            // 
+            // dASHBOARDToolStripMenuItem
+            // 
+            this.dASHBOARDToolStripMenuItem.AutoSize = false;
+            this.dASHBOARDToolStripMenuItem.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.dASHBOARDToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("dASHBOARDToolStripMenuItem.Image")));
+            this.dASHBOARDToolStripMenuItem.Margin = new System.Windows.Forms.Padding(10);
+            this.dASHBOARDToolStripMenuItem.Name = "dASHBOARDToolStripMenuItem";
+            this.dASHBOARDToolStripMenuItem.Size = new System.Drawing.Size(148, 40);
+            this.dASHBOARDToolStripMenuItem.Text = "DASHBOARD";
+            this.dASHBOARDToolStripMenuItem.Click += new System.EventHandler(this.dASHBOARDToolStripMenuItem_Click);
+            // 
+            // iNVENTORYToolStripMenuItem
+            // 
+            this.iNVENTORYToolStripMenuItem.AutoSize = false;
+            this.iNVENTORYToolStripMenuItem.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.iNVENTORYToolStripMenuItem.Image = global::InventoryManagementApp.Properties.Resources.file_list_line;
+            this.iNVENTORYToolStripMenuItem.Margin = new System.Windows.Forms.Padding(10);
+            this.iNVENTORYToolStripMenuItem.Name = "iNVENTORYToolStripMenuItem";
+            this.iNVENTORYToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
+            this.iNVENTORYToolStripMenuItem.Text = "INVENTORY";
+            this.iNVENTORYToolStripMenuItem.Click += new System.EventHandler(this.iNVENTORYToolStripMenuItem_Click);
+            // 
+            // oRDERSToolStripMenuItem
+            // 
+            this.oRDERSToolStripMenuItem.AutoSize = false;
+            this.oRDERSToolStripMenuItem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(128)))), ((int)(((byte)(128)))), ((int)(((byte)(255)))));
+            this.oRDERSToolStripMenuItem.Image = global::InventoryManagementApp.Properties.Resources.shopping_bag_line;
+            this.oRDERSToolStripMenuItem.Margin = new System.Windows.Forms.Padding(10);
+            this.oRDERSToolStripMenuItem.Name = "oRDERSToolStripMenuItem";
+            this.oRDERSToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
+            this.oRDERSToolStripMenuItem.Text = "ORDERS";
+            this.oRDERSToolStripMenuItem.Click += new System.EventHandler(this.oRDERSToolStripMenuItem_Click);
+            // 
+            // sTAFFToolStripMenuItem
+            // 
+            this.sTAFFToolStripMenuItem.AutoSize = false;
+            this.sTAFFToolStripMenuItem.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.sTAFFToolStripMenuItem.Image = global::InventoryManagementApp.Properties.Resources.user_2_line;
+            this.sTAFFToolStripMenuItem.Margin = new System.Windows.Forms.Padding(10);
+            this.sTAFFToolStripMenuItem.Name = "sTAFFToolStripMenuItem";
+            this.sTAFFToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
+            this.sTAFFToolStripMenuItem.Text = "STAFF";
+            // 
+            // logoutToolStripMenuItem
+            // 
+            this.logoutToolStripMenuItem.AutoSize = false;
+            this.logoutToolStripMenuItem.BackColor = System.Drawing.SystemColors.ButtonFace;
+            this.logoutToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripSeparator1});
+            this.logoutToolStripMenuItem.Image = global::InventoryManagementApp.Properties.Resources.logout_circle_line;
+            this.logoutToolStripMenuItem.Margin = new System.Windows.Forms.Padding(10);
+            this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
+            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
+            this.logoutToolStripMenuItem.Text = "Logout";
+            this.logoutToolStripMenuItem.Click += new System.EventHandler(this.logoutToolStripMenuItem_Click);
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(57, 6);
+            // 
             // FormOrders
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(255)))));
             this.ClientSize = new System.Drawing.Size(984, 461);
+            this.Controls.Add(this.menu);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.txtSearch);
             this.Controls.Add(this.pictureBox3);
             this.Controls.Add(this.btnDelete);
             this.Controls.Add(this.listOrders);
-            this.Controls.Add(this.menu);
             this.Name = "FormOrders";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "FormOrders";
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.menu.ResumeLayout(false);
             this.menu.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox3)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-
+        private System.Windows.Forms.ListView listOrders;
+        private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.PictureBox pictureBox3;
+        private System.Windows.Forms.TextBox txtSearch;
+        private System.Windows.Forms.Label label1;
         private System.Windows.Forms.MenuStrip menu;
         private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
         private System.Windows.Forms.ToolStripMenuItem dASHBOARDToolStripMenuItem;
@@ -208,10 +222,5 @@
         private System.Windows.Forms.ToolStripMenuItem sTAFFToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem logoutToolStripMenuItem;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
-        private System.Windows.Forms.ListView listOrders;
-        private System.Windows.Forms.Button btnDelete;
-        private System.Windows.Forms.PictureBox pictureBox3;
-        private System.Windows.Forms.TextBox txtSearch;
-        private System.Windows.Forms.Label label1;
     }
 }

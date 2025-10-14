@@ -118,11 +118,17 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="cup-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\cup-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="edit-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\edit-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="user-2-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\user-2-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="drinks-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\drinks-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="auf-logo" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\auf-logo.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -136,6 +142,9 @@
   <data name="exchange-funds-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\exchange-funds-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="corner-up-right-double-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\corner-up-right-double-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="pie-chart-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\pie-chart-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -145,11 +154,23 @@
   <data name="shopping-bag-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\shopping-bag-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="cake-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\cake-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="delete-bin-5-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\delete-bin-5-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="bread-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\bread-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="store-2-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\store-2-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="add-box-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\add-box-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="eye-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\eye-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="currency-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\currency-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
@@ -157,7 +178,7 @@
   <data name="logout-circle-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\logout-circle-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="eye-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\eye-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="shopping-cart-2-line" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\shopping-cart-2-line.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>
