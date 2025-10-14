@@ -302,21 +302,30 @@ namespace InventoryManagementApp
         {
             FormInventory formInventory= new FormInventory();
             formInventory.Show();
-            this.Hide(); // Hide the current Login form
+            this.Hide(); 
         }
 
         private void dASHBOARDToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormDashboard formDashboard = new FormDashboard();
             formDashboard.Show();
-            this.Hide(); // Hide the current Login form
+            this.Hide(); 
+        }
+
+        private void oRDERSToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormOrders formOrders = new FormOrders();
+            formOrders.Show();
+            this.Hide();
         }
 
         private void logoutToolStripMenuItem_Click(object sender, EventArgs e)
         {
             FormLogin formlogin = new FormLogin();
             formlogin.Show();
-            this.Hide(); // Hide the current Login form
+            this.Hide(); 
         }
+
+
     }
 }

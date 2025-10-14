@@ -83,6 +83,16 @@ namespace InventoryManagementApp.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap currency_line {
+            get {
+                object obj = ResourceManager.GetObject("currency-line", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap dashboard_line {
             get {
                 object obj = ResourceManager.GetObject("dashboard-line", resourceCulture);
@@ -113,6 +123,36 @@ namespace InventoryManagementApp.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap exchange_funds_line {
+            get {
+                object obj = ResourceManager.GetObject("exchange-funds-line", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap eye_line {
+            get {
+                object obj = ResourceManager.GetObject("eye-line", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap file_list_2_fill {
+            get {
+                object obj = ResourceManager.GetObject("file-list-2-fill", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap file_list_line {
             get {
                 object obj = ResourceManager.GetObject("file-list-line", resourceCulture);
@@ -126,6 +166,16 @@ namespace InventoryManagementApp.Properties {
         internal static System.Drawing.Bitmap logout_circle_line {
             get {
                 object obj = ResourceManager.GetObject("logout-circle-line", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap pie_chart_line {
+            get {
+                object obj = ResourceManager.GetObject("pie-chart-line", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

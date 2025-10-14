@@ -207,6 +207,7 @@
             this.oRDERSToolStripMenuItem.Name = "oRDERSToolStripMenuItem";
             this.oRDERSToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
             this.oRDERSToolStripMenuItem.Text = "ORDERS";
+            this.oRDERSToolStripMenuItem.Click += new System.EventHandler(this.oRDERSToolStripMenuItem_Click);
             // 
             // sTAFFToolStripMenuItem
             // 
@@ -223,7 +224,7 @@
             this.toolStripSeparator1});
             this.logoutToolStripMenuItem.Image = global::InventoryManagementApp.Properties.Resources.logout_circle_line;
             this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
-            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(148, 30);
+            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
             this.logoutToolStripMenuItem.Text = "Logout";
             this.logoutToolStripMenuItem.Click += new System.EventHandler(this.logoutToolStripMenuItem_Click);
             // 
