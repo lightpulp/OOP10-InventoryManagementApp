@@ -259,5 +259,12 @@ namespace InventoryManagementApp
             formLogin.Show();
             this.Hide();
         }
+
+        private void sTAFFToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormStaff formStaff = new FormStaff();
+            formStaff.Show();
+            this.Hide();
+        }
     }
 }

@@ -29,15 +29,15 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormDashboard));
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea7 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend7 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series7 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea8 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend8 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series8 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea9 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend9 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series9 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.menu = new System.Windows.Forms.MenuStrip();
             this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
             this.dASHBOARDToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -194,6 +194,7 @@
             this.sTAFFToolStripMenuItem.Name = "sTAFFToolStripMenuItem";
             this.sTAFFToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
             this.sTAFFToolStripMenuItem.Text = "STAFF";
+            this.sTAFFToolStripMenuItem.Click += new System.EventHandler(this.sTAFFToolStripMenuItem_Click);
             // 
             // logoutToolStripMenuItem
             // 
@@ -287,18 +288,18 @@
             // 
             // chartTopSelling
             // 
-            chartArea7.Name = "ChartArea1";
-            this.chartTopSelling.ChartAreas.Add(chartArea7);
-            legend7.Name = "Legend1";
-            this.chartTopSelling.Legends.Add(legend7);
+            chartArea1.Name = "ChartArea1";
+            this.chartTopSelling.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            this.chartTopSelling.Legends.Add(legend1);
             this.chartTopSelling.Location = new System.Drawing.Point(1, 1);
             this.chartTopSelling.Name = "chartTopSelling";
-            series7.ChartArea = "ChartArea1";
-            series7.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StackedBar100;
-            series7.Legend = "Legend1";
-            series7.Name = "Series1";
-            series7.YAxisType = System.Windows.Forms.DataVisualization.Charting.AxisType.Secondary;
-            this.chartTopSelling.Series.Add(series7);
+            series1.ChartArea = "ChartArea1";
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.StackedBar100;
+            series1.Legend = "Legend1";
+            series1.Name = "Series1";
+            series1.YAxisType = System.Windows.Forms.DataVisualization.Charting.AxisType.Secondary;
+            this.chartTopSelling.Series.Add(series1);
             this.chartTopSelling.Size = new System.Drawing.Size(472, 156);
             this.chartTopSelling.TabIndex = 1;
             this.chartTopSelling.Text = "chart2";
@@ -529,17 +530,17 @@
             // 
             // chartStockDistribution
             // 
-            chartArea8.Name = "ChartArea1";
-            this.chartStockDistribution.ChartAreas.Add(chartArea8);
-            legend8.Name = "Legend1";
-            this.chartStockDistribution.Legends.Add(legend8);
+            chartArea2.Name = "ChartArea1";
+            this.chartStockDistribution.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            this.chartStockDistribution.Legends.Add(legend2);
             this.chartStockDistribution.Location = new System.Drawing.Point(-1, -1);
             this.chartStockDistribution.Name = "chartStockDistribution";
-            series8.ChartArea = "ChartArea1";
-            series8.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Doughnut;
-            series8.Legend = "Legend1";
-            series8.Name = "Series1";
-            this.chartStockDistribution.Series.Add(series8);
+            series2.ChartArea = "ChartArea1";
+            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Doughnut;
+            series2.Legend = "Legend1";
+            series2.Name = "Series1";
+            this.chartStockDistribution.Series.Add(series2);
             this.chartStockDistribution.Size = new System.Drawing.Size(245, 156);
             this.chartStockDistribution.TabIndex = 0;
             this.chartStockDistribution.Text = "chart1";
@@ -659,17 +660,17 @@
             // 
             // chartMonthSale
             // 
-            chartArea9.Name = "ChartArea1";
-            this.chartMonthSale.ChartAreas.Add(chartArea9);
-            legend9.Name = "Legend1";
-            this.chartMonthSale.Legends.Add(legend9);
+            chartArea3.Name = "ChartArea1";
+            this.chartMonthSale.ChartAreas.Add(chartArea3);
+            legend3.Name = "Legend1";
+            this.chartMonthSale.Legends.Add(legend3);
             this.chartMonthSale.Location = new System.Drawing.Point(0, 0);
             this.chartMonthSale.Name = "chartMonthSale";
-            series9.ChartArea = "ChartArea1";
-            series9.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Doughnut;
-            series9.Legend = "Legend1";
-            series9.Name = "Series1";
-            this.chartMonthSale.Series.Add(series9);
+            series3.ChartArea = "ChartArea1";
+            series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Doughnut;
+            series3.Legend = "Legend1";
+            series3.Name = "Series1";
+            this.chartMonthSale.Series.Add(series3);
             this.chartMonthSale.Size = new System.Drawing.Size(376, 156);
             this.chartMonthSale.TabIndex = 1;
             this.chartMonthSale.Text = "chart1";

@@ -166,6 +166,7 @@
             this.sTAFFToolStripMenuItem.Name = "sTAFFToolStripMenuItem";
             this.sTAFFToolStripMenuItem.Size = new System.Drawing.Size(148, 45);
             this.sTAFFToolStripMenuItem.Text = "STAFF";
+            this.sTAFFToolStripMenuItem.Click += new System.EventHandler(this.sTAFFToolStripMenuItem_Click);
             // 
             // logoutToolStripMenuItem
             // 
